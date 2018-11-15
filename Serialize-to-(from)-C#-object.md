@@ -103,8 +103,26 @@ public enum MemberSerialization
 ```
 
 **3. Как задать имя, с которым сопоставляется поле?**
+
 По умолчанию, имя поля или характеристики преобразуется в такое же, но с убиранием знака подчеркивания '_' и последующей за ним заменой строчной буквы на заглавную.
 Например:
  - "BaseInt" -> "BaseInt"
  - "_base_float" -> "BaseFloat"
 
+Если же необходимо указать другое имя, то надо использовать аттрибут:
+```c#
+    [CascadeObject(MemberSerialization.All)]
+    public class CTestBase
+    {
+        [CascadeProperty("FirstFloat")]
+        private float _base_float; //field name in text -> FirstFloat
+        private string _base_string;
+        [CascadeProperty(Name = "SomeEnum")] //same way
+        private ETestEnum _base_enum;
+
+        public float BaseInt { get; set; }
+        public double? BaseNullable { get; set; }
+
+        public CTestBase() { }
+    }
+```
