@@ -21,9 +21,25 @@
 ```c#
 public enum MemberSerialization
 {
-    OptOut, //public fields and property
+    OptOut, //(default) public fields and property
     OptIn, //only with CascadeProperty Attribute
     Fields, //only fields
     All //all
 }
+```
+Например.
+```c#
+    //only public
+    //equal with [CascadeObject(MemberSerialization.OptOut)]
+    public class CTestBase
+    {
+        private float _base_float;
+        private string _base_string;
+        private ETestEnum _base_enum;
+
+        public float BaseInt { get; set; } //this
+        public double? BaseNullable { get; set; } //this
+
+        public CTestBase() { }
+    }
 ```
