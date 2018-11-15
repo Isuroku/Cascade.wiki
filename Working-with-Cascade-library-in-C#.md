@@ -15,14 +15,15 @@
 **Важное замечание:** тип объекта должен иметь конструктор по умолчанию.
 
 1. Какие поля и характеристики сохранять?
+
 За это отвечает атрибут класса CascadeObjectAttribute и его характеристика MemberSerialization.
 
 `
 public enum MemberSerialization
-    {
-        OptOut,
-        OptIn,
-        Fields,
-        All
-    }
+{
+    OptOut, //public fields and property
+    OptIn, //only with CascadeProperty Attribute
+    Fields, //only fields
+    All //all
+}
 `
