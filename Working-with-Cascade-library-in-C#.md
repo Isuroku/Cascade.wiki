@@ -37,9 +37,51 @@ public enum MemberSerialization
         private string _base_string;
         private ETestEnum _base_enum;
 
-        public float BaseInt { get; set; } //this
-        public double? BaseNullable { get; set; } //this
+        public float BaseInt { get; set; } //this will be serialize
+        public double? BaseNullable { get; set; } //this will be serialize
 
         public CTestBase() { }
     }
+
+    [CascadeObject(MemberSerialization.Fields)]
+    public class CTestBase
+    {
+        private float _base_float; //this will be serialize
+        private string _base_string; //this will be serialize
+        private ETestEnum _base_enum; //this will be serialize
+
+        public float BaseInt { get; set; } 
+        public double? BaseNullable { get; set; }
+
+        public CTestBase() { }
+    }
+
+    [CascadeObject(MemberSerialization.OptIn)]
+    public class CTestBase
+    {
+        [CascadeProperty]
+        private float _base_float; //this will be serialize
+        private string _base_string; 
+        private ETestEnum _base_enum; 
+
+        [CascadeProperty]
+        public float BaseInt { get; set; } //this will be serialize
+        public double? BaseNullable { get; set; }
+
+        public CTestBase() { }
+    }
+
+    [CascadeObject(MemberSerialization.All)]
+    public class CTestBase
+    {
+        private float _base_float; //this will be serialize
+        private string _base_string; //this will be serialize
+        private ETestEnum _base_enum; //this will be serialize
+
+        public float BaseInt { get; set; } //this will be serialize
+        public double? BaseNullable { get; set; } //this will be serialize
+
+        public CTestBase() { }
+    }
+
 ```
