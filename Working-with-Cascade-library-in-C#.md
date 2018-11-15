@@ -18,7 +18,7 @@
 
 За это отвечает атрибут класса CascadeObjectAttribute и его характеристика MemberSerialization.
 
-`
+```c#
 public enum MemberSerialization
 {
     OptOut, //public fields and property
@@ -26,4 +26,4 @@ public enum MemberSerialization
     Fields, //only fields
     All //all
 }
-`
+```
