@@ -79,3 +79,32 @@ public enum MemberSerialization
     }
 
 ```
+
+**2. Какие исключить определенные поля или характеристики из сериализации?**
+
+Использованием атрибутов.
+Пример
+```c#
+    [CascadeObject(MemberSerialization.All)]
+    public class CTestBase
+    {
+        [NonSerialized]
+        private float _base_float;
+        [CascadeIgnore]
+        private string _base_string;
+        [CascadeProperty(Ignore = true)]
+        private ETestEnum _base_enum;
+
+        public float BaseInt { get; set; }
+        public double? BaseNullable { get; set; }
+
+        public CTestBase() { }
+    }
+```
+
+**3. Как задать имя, с которым сопоставляется поле?**
+По умолчанию, имя поля или характеристики преобразуется в такое же, но с убиранием знака подчеркивания '_' и последующей за ним заменой строчной буквы на заглавную.
+Например:
+ - "BaseInt" -> "BaseInt"
+ - "_base_float" -> "BaseFloat"
+
