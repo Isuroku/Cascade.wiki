@@ -134,3 +134,98 @@ public enum MemberSerialization
         public CTestBase() { }
     }
 ```
+<a name="14"></a>
+**4. Собственный сериализатор для выбранного типа**
+
+Предположим, что у нас такой тип описания объекта:
+```c#
+struct STarget
+{
+	public string Name;
+	public Vector3 Position; //Vector3 - Unity3D type
+}
+```
+Это соотвествует такому формату файла в формате Cascade:
+
+```
+Name: PlayerPlace
+Position:
+	x: 125
+	y: 543
+	z: 34
+```
+
+А мы хотим иметь более компактный вид:
+```
+Name: PlayerPlace
+Position: 125, 543, 34
+```
+
+Этого можно добиться если мы напишем свою сериализацию для типа Vector3, например, такую:
+
+```c#
+public class Vector3CscdConverter : CascadeConverter
+{
+    public bool CanConvert(Type objectType)
+    {
+        return objectType == typeof(Vector3);
+    }
+
+    public object ReadKey(IKey key, ILogPrinter inLogger)
+    {
+        if (key.GetValuesCount() != 3)
+        {
+            inLogger.LogError(string.Format("{0}: Key {1} cannot be converted (3 values required).", GetType().Name, key.GetPath()));
+            return Vector3.zero;
+        }
+
+        string sx = key.GetValue(0).GetValueAsString();
+        string sy = key.GetValue(1).GetValueAsString();
+        string sz = key.GetValue(2).GetValueAsString();
+
+        float x;
+        float y;
+        float z;
+
+        if (!float.TryParse(sx, out x))
+        {
+            inLogger.LogError(string.Format("{0}: Key {1} cannot parse x: {2}!", GetType().Name, key.GetPath(), sx));
+            return Vector3.zero;
+        }
+
+        if (!float.TryParse(sy, out y))
+        {
+            inLogger.LogError(string.Format("{0}: Key {1} cannot parse y: {2}!", GetType().Name, key.GetPath(), sy));
+            return Vector3.zero;
+        }
+
+        if (!float.TryParse(sz, out z))
+        {
+            inLogger.LogError(string.Format("{0}: Key {1} cannot parse z: {2}!", GetType().Name, key.GetPath(), sz));
+            return Vector3.zero;
+        }
+
+        return new Vector3(x, y, z);
+    }
+
+    public void WriteKey(IKey key, object instance, ILogPrinter inLogger)
+    {
+        Vector3 vector = (Vector3)instance;
+        key.AddValue(vector.x);
+        key.AddValue(vector.y);
+        key.AddValue(vector.z);
+    }
+}
+```
+
+После этого применим этот конвертер в нашей структуре (и во всех остальных где есть Vector3):
+
+```c#
+struct STarget
+{
+	public string Name;
+
+	[CascadeConverter(typeof(Vector3CscdConverter))]
+	public Vector3 Position; //Vector3 - Unity3D type
+}
+```
