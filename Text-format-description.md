@@ -51,3 +51,30 @@ class CSomeClass
 	HashSet<uint> _ids; //auto name changing to Ids
 }
 ```
+
+- **Dictionary**
+
+```
+Dict: 
+	dickey1: 1
+	dickey2: 2
+```
+
+Reflection to C# code:
+``` c#
+class CSomeClass
+{
+	public Dictionary<string, int> _dict;
+
+	public CTestClassCollectionsAtom()
+	{
+		_dict = new Dictionary<string, int>();
+	}
+
+	public void Init1()
+	{
+		_dict.Add("dickey1", 1);
+        _dict.Add("dickey2", 2);
+    }
+}
+```
