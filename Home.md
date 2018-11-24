@@ -1,6 +1,6 @@
 ## Описание библиотеки Cascade.
 
-[Описание текстового формата.](https://github.com/Isuroku/Cascade/wiki/Text-format-description)
+### [Описание текстового формата.](https://github.com/Isuroku/Cascade/wiki/Text-format-description)
 
 ### Как использовать библиотеку в коде на языке C#
 Есть два варианта использования:
