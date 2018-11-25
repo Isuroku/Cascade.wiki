@@ -264,3 +264,128 @@ MultiArray:
 	2, 3
 	4, 5, 6
 ```
+
+
+#### MultiArrays with complex elements
+
+C# code:
+``` c#
+    public class CSimpleClass
+    {
+        public int _int_data = 9;
+    }
+
+	public class CTestClassMAObject
+    {
+        public CSimpleClass[,,] _multi_array_r3;
+        public CSimpleClass[,] _multi_array;
+
+        public void Init1()
+        {
+            var to = new CSimpleClass();
+            to._int_data = 10;
+            _multi_array_r3 = new CSimpleClass[3, 2, 2] { { { to, to }, { to, to } }, { { to, to }, { to, to } }, { { to, to }, { to, to } } };
+            _multi_array = new CSimpleClass[3, 2] { { to, to }, { to, to }, { to, to } };
+        }
+
+        public void Init2()
+        {
+            //_multi_array = new int[,] { { } };
+            //_array = new int[] { };
+            var to = new CSimpleClass();
+            to._int_data = 10;
+            _multi_array_r3 = new CSimpleClass[1, 1, 1] { { { to } } };
+            _multi_array = new CSimpleClass[1, 1] { { to } };
+        }
+    }
+```
+
+Cascade:
+- Init1
+```
+MultiArrayR3: 
+				IntData: 10
+			--
+				IntData: 10
+		--
+				IntData: 10
+			--
+				IntData: 10
+	--
+				IntData: 10
+			--
+				IntData: 10
+		--
+				IntData: 10
+			--
+				IntData: 10
+	--
+				IntData: 10
+			--
+				IntData: 10
+		--
+				IntData: 10
+			--
+				IntData: 10
+MultiArray: 
+			IntData: 10
+		--
+			IntData: 10
+	--
+			IntData: 10
+		--
+			IntData: 10
+	--
+			IntData: 10
+		--
+			IntData: 10
+```
+
+- Init2
+```
+MultiArrayR3: 
+	--
+		--
+			--
+				IntData: 10
+MultiArray: 
+	--
+		--
+			IntData: 10
+```
+
+C# code:
+``` c#
+    public class CTestClassAAObject
+    {
+        public CSimpleClass[][] _multi_array;
+
+        public void Init1()
+        {
+            var to = new CSimpleClass();
+            to._int_data = 10;
+            _multi_array = new CSimpleClass[3][];
+            _multi_array[0] = new CSimpleClass[] { to };
+            _multi_array[1] = new CSimpleClass[] { to, to };
+            _multi_array[2] = new CSimpleClass[] { to, to, to };
+        }
+    }
+```
+
+Cascade:
+- Init1
+```
+MultiArray: 
+		--
+			IntData: 10
+	--
+			IntData: 10
+		--
+			IntData: 10
+	--
+			IntData: 10
+		--
+			IntData: 10
+		--
+			IntData: 10
+```
