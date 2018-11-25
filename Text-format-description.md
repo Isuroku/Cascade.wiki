@@ -17,7 +17,7 @@
 
 ### Simple examples:
 
-- **Key - Value**
+#### Key - Value
 
 ```
 Name: NameOfObjects
@@ -36,7 +36,7 @@ class CSomeClass
 }
 ```
 
-- **Key - List of Values**
+#### Key - List of Values
 
 ```
 Names: Name1, Name2, Name3
@@ -54,7 +54,7 @@ class CSomeClass
 }
 ```
 
-- **Dictionary**
+#### Dictionary
 
 ```
 Dict: 
@@ -81,7 +81,7 @@ class CSomeClass
 }
 ```
 
-- **Nullable and Enum**
+#### Nullable and Enum
 
 ```
 BaseNullable: 9
