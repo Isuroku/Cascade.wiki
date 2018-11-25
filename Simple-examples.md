@@ -1,6 +1,7 @@
 
 ### Simple examples:
 
+<a name="11"></a>
 #### Key - Value
 
 ```
@@ -44,7 +45,7 @@ class CUnit
         public float IgnorPathfinderDistance { get { return _ignor_pathfinder_distance; } }
     }
 ```
-
+<a name="12"></a>
 #### Key - List of Values
 
 ```
@@ -62,7 +63,7 @@ class CSomeClass
 	HashSet<uint> _ids; //auto name changing to Ids
 }
 ```
-
+<a name="13"></a>
 #### Dictionary
 
 ```
@@ -89,7 +90,7 @@ class CSomeClass
         }
 }
 ```
-
+<a name="14"></a>
 #### Nullable and Enum
 
 ```
@@ -114,7 +115,7 @@ class CSomeClass
 	}
 }
 ```
-
+<a name="15"></a>
 #### Inheritance
 
 C# code:
@@ -171,7 +172,7 @@ BaseFloat: 101.909
 BaseString: str2
 BaseEnum: TestEnumValue3
 ```
-
+<a name="16"></a>
 #### MultiArrays with simple elements
 
 C# code:
@@ -274,7 +275,7 @@ MultiArray:
 	4, 5, 6
 ```
 
-
+<a name="17"></a>
 #### MultiArrays with complex elements
 
 C# code:
