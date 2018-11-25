@@ -1,6 +1,14 @@
 
 ### Simple examples:
 
+[1. Key - Value](#11)
+[2. Key - List of Values](#12)
+[3. Dictionary](#13)
+[4. Nullable and Enum](#14)
+[5. Inheritance](#15)
+[6. MultiArrays with simple elements](#16)
+[7. MultiArrays with complex elements](#17)
+
 <a name="11"></a>
 #### Key - Value
 
