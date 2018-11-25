@@ -23,17 +23,42 @@
 Name: NameOfObjects
 Description: "This's an example of a description."
 LifeTime: 99.99
+Mover:
+	ExactlyForwardAngle: 5
+	MoveAngle: 60
+	AIPathType: WalkWay
 ```
 
 Reflection to C# code:
 ``` c#
 [CascadeObject(MemberSerialization.All)]
-class CSomeClass
+class CUnit
 {
-	public string Name;
-	public string Description { get; private set; }
-	float _life_time; //auto name changing to LifeTime
+    public string Name;
+    public string Description { get; private set; }
+    float _life_time; //auto name changing to LifeTime
+    CMoverDescr _mover;
 }
+
+    [CascadeObject(CascadeSerializer.MemberSerialization.Fields)]
+    public class CMoverDescr
+    {
+        [CascadeProperty(Name = "ExactlyForwardAngle", Default = 3f)]
+        private float _exactly_forward;
+        public float ExactlyForwardAngle { get { return _exactly_forward; } }
+
+        [CascadeProperty(Default = 70f)]
+        private float _move_angle;
+        public float MoveAngle { get { return _move_angle; } }
+
+        [CascadeProperty("AIPathType")]
+        private EAIPathType _ai_path_type;
+        public EAIPathType AIPathType { get { return _ai_path_type; } }
+
+        [CascadeProperty(Default = 50f)]
+        private float _ignor_pathfinder_distance;
+        public float IgnorPathfinderDistance { get { return _ignor_pathfinder_distance; } }
+    }
 ```
 
 #### Key - List of Values
