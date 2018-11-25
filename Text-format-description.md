@@ -105,3 +105,60 @@ class CSomeClass
 	}
 }
 ```
+
+- **Inheritance**
+
+C# code:
+``` c#
+    [CascadeObject(MemberSerialization.All)]
+    public class CTestBase
+    {
+        private float _base_float;
+        private string _base_string;
+        private ETestEnum _base_enum;
+
+        public float BaseInt { get; set; }
+        public double? BaseNullable { get; set; }
+
+        public virtual void Init1()
+        {
+            _base_float = 101.909f;
+            _base_string = "str2";
+            _base_enum = ETestEnum.TestEnumValue3;
+            BaseInt = 7;
+            BaseNullable = 9;
+        }
+    }
+
+    [CascadeObject(MemberSerialization.All)]
+    public class CTestClass1 : CTestBase
+    {
+        [CascadeProperty(Default = 10)]
+        [DefaultValue(10)]
+        private int _int;
+
+        [CascadeIgnore]
+        public int PubProp { get; set; }
+
+        public CTestClass1()
+        {
+            _int = 10;
+        }
+
+        public override void Init()
+        {
+            base.Init1();
+            _int = 8;
+        }
+    }
+```
+
+Cascade:
+```
+Int: 8
+BaseInt: 7
+BaseNullable: 9
+BaseFloat: 101.909
+BaseString: str2
+BaseEnum: TestEnumValue3
+```
