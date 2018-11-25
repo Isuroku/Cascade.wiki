@@ -106,7 +106,7 @@ class CSomeClass
 }
 ```
 
-- **Inheritance**
+####Inheritance
 
 C# code:
 ``` c#
