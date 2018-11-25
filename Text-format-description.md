@@ -27,6 +27,7 @@ LifeTime: 99.99
 
 Reflection to C# code:
 ``` c#
+[CascadeObject(MemberSerialization.All)]
 class CSomeClass
 {
 	public string Name;
@@ -44,6 +45,7 @@ Ids: 324, 567, 454
 ```
 Reflection to C# code:
 ``` c#
+[CascadeObject(MemberSerialization.All)]
 class CSomeClass
 {
 	public string[] Names;
@@ -66,15 +68,40 @@ class CSomeClass
 {
 	public Dictionary<string, int> _dict;
 
-	public CTestClassCollectionsAtom()
+	public CSomeClass()
 	{
 	    _dict = new Dictionary<string, int>();
 	}
 
-	public void Init1()
+	public void Init()
 	{
 	    _dict.Add("dickey1", 1);
             _dict.Add("dickey2", 2);
         }
+}
+```
+
+- **Nullable and Enum**
+
+```
+BaseNullable: 9
+BaseEnum: TestEnumValue3
+```
+
+Reflection to C# code:
+``` c#
+[CascadeObject(MemberSerialization.All)]
+class CSomeClass
+{
+	public enum ETestEnum { TestEnumValue1, TestEnumValue2, TestEnumValue3 }
+
+	private ETestEnum _base_enum;
+	public double? BaseNullable { get; set; }
+
+	public void Init()
+	{
+		_base_enum = ETestEnum.TestEnumValue3;
+		BaseNullable = 9;
+	}
 }
 ```
