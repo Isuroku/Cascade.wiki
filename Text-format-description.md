@@ -162,3 +162,105 @@ BaseFloat: 101.909
 BaseString: str2
 BaseEnum: TestEnumValue3
 ```
+
+#### MultiArrays with simple elements
+
+C# code:
+``` c#
+    public class CTestClassMultiArrayAtom
+    {
+        public int[,,] _multi_array_r3;
+        public int[,] _multi_array;
+
+        public void Init1()
+        {
+            _multi_array_r3 = new int[3, 2, 2] 
+            { 
+                { { 1, 11 }, { 2, 22 } }, 
+                { { 3, 33 }, { 4, 44 } }, 
+                { { 5, 55 }, { 6, 66 } }
+            };
+
+            _multi_array = new int[3, 2] { { 1, 2 }, { 3, 4 }, { 5, 6 } };
+        }
+
+        public void Init2()
+        {
+            //_multi_array = new int[,] { { } };
+            //_array = new int[] { };
+            _multi_array_r3 = new int[1, 2, 1] { { { 1 }, { 2 } } };
+            _multi_array = new int[2, 1] { { 1 }, { 2 } };
+        }
+
+        public void Init3()
+        {
+            //_multi_array = new int[,] { { } };
+            //_array = new int[] { };
+            _multi_array_r3 = new int[1, 1, 1] { { { 1 } } };
+            _multi_array = new int[1, 1] { { 1 } };
+        }
+    }
+```
+
+Cascade:
+- Init1:
+```
+MultiArrayR3: 
+		1, 11
+		2, 22
+	--
+		3, 33
+		4, 44
+	--
+		5, 55
+		6, 66
+MultiArray: 
+	1, 2
+	3, 4
+	5, 6
+```
+
+- Init2:
+```
+MultiArrayR3: 
+	--
+		1
+		2
+MultiArray: 
+	1
+	2
+```
+
+- Init3:
+```
+MultiArrayR3: 
+	--
+		1
+MultiArray: 
+	1
+```
+
+C# code:
+``` c#
+    public class CTestClassArrayArraysAtom
+    {
+        public int[][] _multi_array;
+
+        public void Init()
+        {
+            _multi_array = new int[3][];
+
+            _multi_array[0] = new int[] { 1 };
+            _multi_array[1] = new int[] { 2, 3 };
+            _multi_array[2] = new int[] { 4, 5, 6 };
+        }
+    }
+```
+
+Cascade:
+```
+MultiArray: 
+	1
+	2, 3
+	4, 5, 6
+```
