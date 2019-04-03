@@ -8,6 +8,10 @@
 
 [4. Дополнение вставленного ключа. +](#14)
 
+[5. Удаление ненужного ключа #Delete](#15)
+
+[6. Замена ключа ^](#16)
+
 <a name="11"></a>
 #### Именование ключей и написание путей к нужному ключу
 
@@ -131,5 +135,59 @@ MovingParams: //у Axeman будет также
 	Run: 15
 	AngleSpeed: 25
 	Size: 8
+Weapon: Spear
+```
+
+<a name="15"></a>
+#### Удаление ненужного ключа #Delete
+
+Вставленный ключ может содержать ненужные подключи и данные. Их можно удалить.
+
+```c#
+#Name Swordman
+Unit: Swordman
+MovingParams:
+	Walk: 10
+	Run: 15
+	AngleSpeed: 25
+Weapon: Sword
+--
+Unit: Axeman
+#Insert key: Swordman/MovingParams parent
+#Delete MovingParams/Run //удаляем ключ
+Weapon: Axe
+--
+Unit: Spearman
+MovingParams: //у Axeman будет также
+	Walk: 10
+	AngleSpeed: 25
+Weapon: Spear
+```
+
+<a name="16"></a>
+#### Замена ключа ^
+
+Замена это убирание ненужного и вставка нужного (#Delete; +), но можно это сделать одной записью.
+
+```c#
+#Name Swordman
+Unit: Swordman
+MovingParams:
+	Walk: 10
+	Run: 15
+	AngleSpeed: 25
+Weapon: Sword
+--
+Unit: Axeman
+#Insert key: Swordman/MovingParams parent
+^MovingParams: //Замена ключа
+	Run: 25
+Weapon: Axe
+--
+Unit: Spearman
+MovingParams: //у Axeman будет также
+	Walk: 10
+	AngleSpeed: 25
+	Run: 25
 Weapon: Spear
 ```
