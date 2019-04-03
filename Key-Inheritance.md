@@ -14,6 +14,8 @@
 
 [7. Вставка из другого файла](#17)
 
+[8. Замена значений в во всех подключах](#18)
+
 <a name="11"></a>
 #### Именование ключей и написание путей к нужному ключу
 
@@ -202,4 +204,35 @@ Weapon: Spear
 Команда дополняется параметром "file".
 ```c#
 #Insert file:MyTemplates.cscd key: Swordman/MovingParams parent
+```
+
+<a name="18"></a>
+#### Замена значений в во всех подключах
+
+Предположим есть большое описание где много раз используется одно и тоже значение. Имя города, имя персонажа и т.д. А в поределенном объекте мы его хотим заменить на свое. Менять все ключи это много текста и не факт что в шаблон не допишут еще одно использование этого значения.
+Гораздо проще заменить именно это значение везде где оно встречается от текущего ключа и во всех его подключах.
+```c#
+#Name Swordman
+Unit: Swordman
+City: Athens
+MovingParams:
+	Walk: 10
+	Run: 15
+	AngleSpeed: 25
+	Target: Athens
+Weapon: Sword
+--
+#Insert key: Swordman //взяли все из Swordman
+^Unit: Axeman //сменили имя
+^Weapon: Axe //сменили оружие
+#ChangeValue Athens: Sparta //сменили имя города везде
+--
+Unit: Spearman //Axeman тоже из Спарты как и Spearman
+City: Sparta
+MovingParams:
+	Walk: 10
+	AngleSpeed: 25
+	Run: 25
+	Target: Sparta
+Weapon: Spear
 ```
