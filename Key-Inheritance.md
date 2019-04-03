@@ -1,1 +1,76 @@
 ### Наследование ключей, переопределение и удаление наследованных ключей и значений.
+
+[1. Именование ключей и написание путей к нужному ключу](#11)
+
+[2. Установка строкового имени ключу массива. #Name](#12)
+
+<a name="11"></a>
+#### Именование ключей и написание путей к нужному ключу
+
+```
+Key1:
+	Key11: Value11
+	Key12: Value12
+```
+Это простые ключи и их имена: Key1, Key11, Key12.
+Соотвественно и пути будут перечислением имен с разделением через симовол '/'. Например: Key1/Key12 - до ключа Key12.
+
+Особенности возникают когда у нас описание массива объектов.
+```
+Unit: Swordman
+MovingParams:
+	Walk: 10
+	Run: 15
+	AngleSpeed: 25
+Weapon: Sword
+--
+Unit: Axeman
+MovingParams:
+	Walk: 10
+	Run: 15
+	AngleSpeed: 25  
+Weapon: Axe
+--
+Unit: Spearman
+MovingParams:
+	Walk: 10
+	Run: 15
+	AngleSpeed: 25  
+Weapon: Spear
+```
+
+Каждый объект, элемент массива, тоже ключ, но его именем является индекс в этом массиве. Описание объекта Swordman находится в ключе с именем 0, Axeman - 1  и т.д.
+
+Поэтому если нам надо написать путь к угловой скорости Axeman (MovingParams) путь будет такой: 1/MovingParams/AngleSpeed.
+
+<a name="12"></a>
+#### Установка строкового имени ключу массива. #Name
+
+Чтобы путь "1/MovingParams/AngleSpeed" был более понятным нам необходимо заменить имя 1 на что-то более привлекательное. Применим команду #Name.
+
+```
+#Name Swordman
+Unit: Swordman
+MovingParams:
+	Walk: 10
+	Run: 15
+	AngleSpeed: 25
+Weapon: Sword
+--
+#Name Axeman
+Unit: Axeman
+MovingParams:
+	Walk: 10
+	Run: 15
+	AngleSpeed: 25  
+Weapon: Axe
+--
+#Name Spearman
+Unit: Spearman
+MovingParams:
+	Walk: 10
+	Run: 15
+	AngleSpeed: 25  
+Weapon: Spear
+```
+Теперь путь будет: Axeman/MovingParams/AngleSpeed.
