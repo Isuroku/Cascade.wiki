@@ -102,3 +102,32 @@ Unit: Spearman
 #Insert key: Swordman/MovingParams parent //второй - сам ключ с содержимым
 Weapon: Spear
 ```
+
+<a name="14"></a>
+#### Дополнение вставленного ключа. +
+
+Иногда надо дополнить значение вставленного ключа или дописать ему подключ со своими значениями.
+
+```
+#Name Swordman
+Unit: Swordman
+MovingParams:
+	Walk: 10
+	Run: 15
+	AngleSpeed: 25
+Weapon: Sword
+--
+Unit: Axeman
+#Insert key: Swordman/MovingParams parent
++MovingParams: //дополняем вставленный ключ MovingParams подключом Size
+	Size: 8
+Weapon: Axe
+--
+Unit: Spearman
+MovingParams: //у Axeman будет также
+	Walk: 10
+	Run: 15
+	AngleSpeed: 25
+	Size: 8
+Weapon: Spear
+```
