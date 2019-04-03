@@ -4,6 +4,8 @@
 
 [2. Установка строкового имени ключу массива. #Name](#12)
 
+[3. Вставка уже написанного ключа. #Insert](#13)
+
 <a name="11"></a>
 #### Именование ключей и написание путей к нужному ключу
 
@@ -74,3 +76,29 @@ MovingParams:
 Weapon: Spear
 ```
 Теперь путь будет: Axeman/MovingParams/AngleSpeed.
+
+<a name="13"></a>
+#### Вставка уже написанного ключа. #Insert
+
+У всех трех объектов выше одинаковые параметры движения. Два нижних могут вставить себе эти параметры определенные у первого объекта.
+
+```
+#Name Swordman
+Unit: Swordman
+MovingParams:
+	Walk: 10
+	Run: 15
+	AngleSpeed: 25
+Weapon: Sword
+--
+#Name Axeman
+Unit: Axeman
+MovingParams:
+	#Insert key: Swordman/MovingParams //первый способ - вставляется только содержимое ключа
+Weapon: Axe
+--
+#Name Spearman
+Unit: Spearman
+#Insert key: Swordman/MovingParams parent //второй - сам ключ с содержимым
+Weapon: Spear
+```
