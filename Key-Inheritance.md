@@ -104,19 +104,33 @@ Weapon: Sword
 #Name Axeman
 Unit: Axeman
 MovingParams:
-	#Insert key: Swordman/MovingParams //первый способ - вставляется только содержимое ключа
+	#Insert key: Swordman/MovingParams //первый способ - вставляется только содержимое ключа (его детские ключи)
 Weapon: Axe
 --
 #Name Spearman
 Unit: Spearman
-#Insert key: Swordman/MovingParams parent //второй - сам ключ с содержимым
+#Insert key: Swordman/MovingParams add_key //второй - сам ключ с содержимым
 Weapon: Spear
+```
+**Особенность:** в этой команде есть второй ключ "insert_in_parent", который заставляет вставлять не в текущий ключ, а в его родителя (уровень выше). Так удобно вставлять записи как элементы массива. Вот пример, в котором ключ-массив набивается элементами:
+
+```c#
+BehaviorDescrs:
+	--
+	#insert file:New_Passengers/States_1_Waiting.cscdt key:Waiting_Companion_VIP insert_in_parent
+	#insert file:New_Passengers/States_3_Embarking.cscdt key:Embarking_Standard insert_in_parent
+	#insert file:New_Passengers/States_4_Fly.cscdt key:Fly_Quest insert_in_parent
+	#insert file:New_Passengers/States_5_Talk_To_Exit.cscdt key:Talk_To_Exit_Quest insert_in_parent
+	#insert file:New_Passengers/States_6_Disembarking.cscdt key:Disembarking_Canyon_Researcher insert_in_parent
+	#insert file:New_Passengers/Behavior_Stuck_Crashed.cscdt key:Crash_Stuck_Standard insert_in_parent
 ```
 
 <a name="14"></a>
 #### Дополнение вставленного ключа. +
 
 Иногда надо дополнить значение вставленного ключа или дописать ему подключ со своими значениями.
+
+**Особенность:** После знака + идет имя ключа, которое будет искаться в уже существующих ключах. Дальше, если не написано + в подключах, они будут добавляться с проверкой на уникальность, т.е. таких ключей с таким именем быть не должно
 
 ```c#
 #Name Swordman
@@ -128,7 +142,7 @@ MovingParams:
 Weapon: Sword
 --
 Unit: Axeman
-#Insert key: Swordman/MovingParams parent
+#Insert key: Swordman/MovingParams add_key
 +MovingParams: //дополняем вставленный ключ MovingParams подключом Size
 	Size: 8
 Weapon: Axe
@@ -157,7 +171,7 @@ MovingParams:
 Weapon: Sword
 --
 Unit: Axeman
-#Insert key: Swordman/MovingParams parent
+#Insert key: Swordman/MovingParams add_key
 #Delete MovingParams/Run //удаляем ключ
 Weapon: Axe
 --
@@ -173,6 +187,8 @@ Weapon: Spear
 
 Замена это убирание ненужного и вставка нужного (#Delete; +), но можно это сделать одной записью.
 
+**Особенность:** После знака ^ идет имя ключа, которое будет искаться в уже существующих ключах. Дальше, даже если не написано ^ в подключах, они будут свои имена с попыткой заменить и там. Это принципиальное отличие от добавления ключей (+)
+
 ```c#
 #Name Swordman
 Unit: Swordman
@@ -183,7 +199,7 @@ MovingParams:
 Weapon: Sword
 --
 Unit: Axeman
-#Insert key: Swordman/MovingParams parent
+#Insert key: Swordman/MovingParams add_key
 ^MovingParams: //Замена ключа
 	Run: 25
 Weapon: Axe
@@ -203,7 +219,7 @@ Weapon: Spear
 
 Команда дополняется параметром "file".
 ```c#
-#Insert file:MyTemplates.cscd key: Swordman/MovingParams parent
+#Insert file:MyTemplates.cscd key: Swordman/MovingParams add_key
 ```
 
 <a name="18"></a>
